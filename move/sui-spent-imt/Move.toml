@@ -1,0 +1,6 @@
+[package]
+name = "sui_spent_imt"
+edition = "2024"
+
+[addresses]
+sui_spent_imt = "0x0"

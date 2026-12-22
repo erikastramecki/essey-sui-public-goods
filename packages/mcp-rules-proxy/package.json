@@ -1,0 +1,38 @@
+{
+  "name": "mcp-rules-proxy",
+  "version": "0.1.0",
+  "private": false,
+  "license": "MIT OR Apache-2.0",
+  "type": "module",
+  "description": "Manifest-driven MCP stdio policy proxy with XChaCha20-Poly1305 sealed spend limits, rate caps, and hash-chained audit logs.",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "files": [
+    "dist",
+    "examples",
+    "README.md"
+  ],
+  "types": "./dist/src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "import": "./dist/src/index.js"
+    }
+  },
+  "bin": {
+    "mcp-rules-proxy": "./dist/src/cli.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "npm run build && node --test dist/test/*.test.js"
+  },
+  "dependencies": {
+    "@noble/ciphers": "2.4.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.2"
+  }
+}

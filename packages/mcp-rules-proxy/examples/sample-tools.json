@@ -1,0 +1,92 @@
+{
+  "tools": [
+    {
+      "name": "wallet_balance",
+      "description": "Example MCP tool wallet_balance",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "wallet_address",
+      "description": "Example MCP tool wallet_address",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "lending_status",
+      "description": "Example MCP tool lending_status",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "wallet_faucet",
+      "description": "Example MCP tool wallet_faucet",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "wallet_transfer",
+      "description": "Example MCP tool wallet_transfer",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "wallet_withdraw",
+      "description": "Example MCP tool wallet_withdraw",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "lending_open",
+      "description": "Example MCP tool lending_open",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "lending_lend",
+      "description": "Example MCP tool lending_lend",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "lending_repay",
+      "description": "Example MCP tool lending_repay",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "lending_release",
+      "description": "Example MCP tool lending_release",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "lending_liquidate",
+      "description": "Example MCP tool lending_liquidate",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    }
+  ]
+}

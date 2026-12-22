@@ -1,0 +1,6 @@
+[package]
+name = "sui_zk_membership"
+edition = "2024"
+
+[addresses]
+sui_zk_membership = "0x0"
