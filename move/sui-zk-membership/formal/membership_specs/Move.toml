@@ -1,0 +1,9 @@
+[package]
+name = "sui_zk_membership_specs"
+edition = "2024"
+
+[dependencies]
+sui_zk_membership = { local = "../.." }
+
+[addresses]
+sui_zk_membership_specs = "0x0"

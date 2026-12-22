@@ -1,0 +1,69 @@
+{
+  "manifestVersion": 1,
+  "note": "Generic example MCP tool manifest for mcp-rules-proxy. Amounts arrive in whole units and are compared in base units. Unlisted tools are refused UNLISTED_TOOL.",
+  "decimals": {
+    "sui": 9,
+    "usdc": 6
+  },
+  "markets": [
+    "sui/usdc",
+    "usdc/sui"
+  ],
+  "tools": {
+    "wallet_balance": {
+      "kind": "read"
+    },
+    "wallet_address": {
+      "kind": "read"
+    },
+    "lending_status": {
+      "kind": "read"
+    },
+    "wallet_faucet": {
+      "kind": "call",
+      "coin": "coin"
+    },
+    "wallet_transfer": {
+      "kind": "call",
+      "coin": "coin",
+      "spend": "amount",
+      "counterparty": "to"
+    },
+    "wallet_withdraw": {
+      "kind": "call",
+      "coin": "coin",
+      "spend": "amount",
+      "counterparty": "recipient",
+      "counterpartyOptional": true
+    },
+    "lending_open": {
+      "kind": "call",
+      "market": "market",
+      "spend": "collAmt",
+      "spendSide": "collateral",
+      "borrow": "principal",
+      "rateBps": "maxRateBps",
+      "termMs": "termMs",
+      "opens": "loan"
+    },
+    "lending_lend": {
+      "kind": "call",
+      "resolved": true,
+      "opens": "lock"
+    },
+    "lending_repay": {
+      "kind": "call",
+      "loan": "loan",
+      "resolved": true
+    },
+    "lending_release": {
+      "kind": "call",
+      "loan": "loan"
+    },
+    "lending_liquidate": {
+      "kind": "call",
+      "loan": "loan",
+      "keeper": true
+    }
+  }
+}

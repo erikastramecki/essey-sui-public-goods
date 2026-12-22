@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  typescript:
+    name: TypeScript (${{ matrix.pkg }})
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        pkg:
+          - packages/sui-light-receipts
+          - packages/mcp-rules-proxy
+    defaults:
+      run:
+        working-directory: ${{ matrix.pkg }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build
+      - run: npm test
+
+  move:
+    name: Sui Move (${{ matrix.pkg }})
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        pkg:
+          - move/sui-spent-imt
+          - move/sui-zk-membership
+    defaults:
+      run:
+        working-directory: ${{ matrix.pkg }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Sui CLI
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          SUI_VERSION=$(curl -fsSL -H "Authorization: Bearer ${GH_TOKEN}" -H "Accept: application/vnd.github+json" https://api.github.com/repos/MystenLabs/sui/releases/latest | jq -r .tag_name)
+          test -n "$SUI_VERSION" && test "$SUI_VERSION" != "null"
+          curl -fsSL "https://github.com/MystenLabs/sui/releases/download/${SUI_VERSION}/sui-${SUI_VERSION}-ubuntu-x86_64.tgz" -o /tmp/sui.tgz
+          mkdir -p /tmp/sui-bin
+          tar -xzf /tmp/sui.tgz -C /tmp/sui-bin
+          SUI_BIN=$(find /tmp/sui-bin -type f -name sui | head -n 1)
+          test -n "$SUI_BIN"
+          chmod +x "$SUI_BIN"
+          sudo mv "$SUI_BIN" /usr/local/bin/sui
+          sui --version
+      - run: sui move test

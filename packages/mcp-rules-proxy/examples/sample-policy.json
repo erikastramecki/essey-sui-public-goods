@@ -1,0 +1,39 @@
+{
+  "note": "Example public policy half. Secret limits (per-action and per-window spend caps, borrow caps, rate and term ceilings) are read from stdin by `init` and sealed with XChaCha20-Poly1305.",
+  "public": {
+    "policyVersion": 1,
+    "mandateId": "mandate-demo-1",
+    "agent": "demo-agent-1",
+    "expiresAt": "2030-12-31T00:00:00Z",
+    "allowTools": [
+      "wallet_transfer",
+      "wallet_withdraw",
+      "wallet_faucet",
+      "lending_open",
+      "lending_repay",
+      "lending_lend",
+      "lending_release"
+    ],
+    "allowMarkets": [
+      "sui/usdc",
+      "usdc/sui"
+    ],
+    "loans": "own",
+    "loanActs": {
+      "resolved": "confirm"
+    },
+    "rate": {
+      "windowMs": 86400000,
+      "perTool": {
+        "wallet_transfer": 3,
+        "wallet_faucet": 2,
+        "lending_open": 2
+      },
+      "total": 8
+    },
+    "counterparties": {
+      "mode": "allowlist",
+      "book": "counterparties.json"
+    }
+  }
+}

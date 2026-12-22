@@ -1,0 +1,36 @@
+{
+  "name": "sui-light-receipts",
+  "version": "0.1.0",
+  "private": false,
+  "license": "MIT OR Apache-2.0",
+  "type": "module",
+  "description": "Standalone offline Sui BLS12-381 checkpoint light-client verifier and Ed25519 agent intent attestation.",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "npm run build && node --test dist/test/*.test.js"
+  },
+  "dependencies": {
+    "@mysten/bcs": "2.1.3",
+    "@noble/curves": "2.4.0",
+    "@noble/hashes": "2.4.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.2"
+  }
+}
